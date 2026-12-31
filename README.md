@@ -7,7 +7,7 @@
 | File | Việc |
 |---|---|
 | `canh_kenh.py` | Canh kênh: đọc RSS công khai, bắt lỗi tiêu đề và mô tả trên video đã đăng |
-| `lenh-them-vao-lich-6h52.md` | Ba đoạn lệnh cho lịch buổi sáng: chống trùng, Canh kênh, Soát tin. Mới là bản nháp, chưa đưa vào lịch |
+| `lenh-them-vao-lich-6h52.md` | Ba đoạn lệnh cho lịch buổi sáng: chống trùng, Canh kênh, Soát tin. Đã đưa vào lịch ngày 31/12/2026 |
 
 ## Chạy
 ```
