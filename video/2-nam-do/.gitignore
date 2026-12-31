@@ -1,0 +1,7 @@
+node_modules/
+lam/
+giao/
+__pycache__/
+giong/
+anh/
+package-lock.json
