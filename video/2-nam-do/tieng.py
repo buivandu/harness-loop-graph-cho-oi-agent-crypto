@@ -74,7 +74,7 @@ Cây nến năm 2026 của bitcoin đóng lúc 7 giờ sáng 1/1/2027, giờ Vi�
 
 Trước đây có ba năm đỏ là 2014, 2018 và 2022, và cả ba lần năm sau đều xanh. Lần này quy luật đó gãy. Vậy 2027 thì sao? Theo anh em, xanh hay đỏ, và vì sao? Viết xuống dưới nhé.
 
-Nguồn: giá mở và đóng năm trên Binance (theo CoinGecko, lấy sáng 1/1/2027), dữ liệu các năm trước theo StalkChain.
+Nguồn: giá mở và đóng năm trên Binance (lấy sáng 1/1/2027), đường giá theo CoinGecko, dữ liệu các năm trước theo StalkChain.
 Ảnh: Pexels. Biểu tượng: Fluent Emoji.
 
 Video chỉ để cung cấp thông tin, không phải lời khuyên đầu tư.
