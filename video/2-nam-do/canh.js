@@ -37,7 +37,7 @@ const xu = (x, y, s) => o(`<g transform="translate(${x - s / 2},${y - s / 2}) sc
 const logo = (x, y, s, k = 1) => o(`<g transform="translate(${x},${y}) scale(${s / 100})"><rect width="100" height="100" rx="22" fill="${Y}"/><text x="50" y="60" font-size="56" text-anchor="middle" fill="${D}">₿</text><path d="M8 80 H32 L40 68 L50 92 L58 74 L64 80 H92" fill="none" stroke="${D}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - k}"/></g>`);
 const co = (x, y, w) => { const h = w * 2 / 3, r = h * .3; let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .382 : r; p += `${x + q * Math.cos(a)},${y + q * Math.sin(a)} `; } hop(x - w / 2, y - h / 2, w, h, '#DA251D', { r: 8 }); o(`<polygon points="${p}" fill="#FFFF00"/>`); };
 const so = (n, le = 0) => n.toLocaleString('vi-VN', { minimumFractionDigits: le, maximumFractionDigits: le });
-const lam_tron = n => so(Math.round(n / 10) * 10);
+const lam_tron = n => '≈ ' + so(Math.round(n / 100) * 100);
 const nguon = (s, t0, t1 = 1e9) => khoi(520, 1345, t0, () => chu(s, 0, 0, 26, M, { vien: 6, w: 700 }), { t1, kieu: 'len', sfx: null });
 
 const C = TL.canh, B = i => C[i].t0 - .18;
@@ -115,8 +115,8 @@ function canh3() {
 function canh4() {
   const gay = luc(3, 'gãy'), hoi = luc(3, 'vậy 2027'), that = luc(3, 'nói thật'), ko = luc(3, 'không trả'), ba = luc(3, 'mới có'), chua = luc(3, 'chưa gọi'), mot = luc(3, 'và một');
   const a1 = that - .15, a2 = ba - .15;
-  khoi(520, 370, B(3) + .1, () => chu('QUY LUẬT', 0, 0, 130, Y), { t1: a1, kieu: 'len', sfx: 'giay' });
-  khoi(520, 510, gay, () => { o(`<g transform="rotate(${-5 * nay((t - gay) / .4)})">`); chu('GÃY RỒI', 0, 0, 140, R); o('</g>'); }, { t1: a1, sfx: 'dam' });
+  khoi(520, 340, B(3) + .1, () => chu('QUY LUẬT', 0, 0, 130, Y), { t1: a1, kieu: 'len', sfx: 'giay' });
+  khoi(520, 535, gay, () => { o(`<g transform="rotate(${-5 * nay((t - gay) / .4)})">`); chu('GÃY RỒI', 0, 0, 140, R); o('</g>'); }, { t1: a1, sfx: 'dam' });
   khoi(250, 900, B(3) + .25, () => { nen(0, -210, 170, 330, R); chu('2025', 0, 215, 60, W); }, { t1: a1, sfx: 'tut' });
   khoi(520, 900, luc(3, 'quy luật'), d => { ic(t > gay ? 'broken-chain' : 'chains', 0, -40, 170 + (t > gay ? 30 * Math.sin(Math.PI * kep((t - gay) / .35)) : 0)); }, { t1: hoi - .1 });
   khoi(t > hoi ? 520 : 790, 900, B(3) + .45, () => { nen(0, -210, 170, 330, R); chu('2026', 0, 215, 60, W); }, { t1: a1, sfx: null });

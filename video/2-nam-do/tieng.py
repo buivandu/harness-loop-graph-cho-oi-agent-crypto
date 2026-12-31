@@ -55,7 +55,7 @@ for i, c in enumerate(CANH):
     tl.append({'t0': round(t0, 3), 't1': round(pos, 3), 'chu': chu}); loi.append(' '.join(q for _, q in c))
 ra.append(np.zeros(int(1.0 * SR))); v = np.concatenate(ra); ghi('lam/giong.wav', v); T = len(v) / SR
 # phụ đề: ngắt dòng theo ý (dấu | là chỗ ngắt), mốc lấy từ tiếng thật của từng chữ
-NGAT = f"""Bitcoin chưa bao giờ|đỏ hai năm liền.|Sáng nay,|câu đó hết đúng rồi.|Năm 2025,|bitcoin giảm|6 phẩy 3 phần trăm.|Năm 2026,|giảm khoảng {PT} phần trăm.|Mở năm gần 87 nghìn 6 trăm đô,|đóng năm còn khoảng|{K} nghìn đô.|Trước đây có ba năm đỏ:|2014, 2018 và 2022.|Cả ba lần, năm sau đều xanh.|Nên nhiều người tin là|đỏ một năm rồi sẽ xanh.|Lần này quy luật đó gãy.|Vậy 2027 thì sao?|Nói thật,|dữ liệu không trả lời được.|Mới có ba lần|thì chưa gọi là quy luật,|và một lần gãy cũng vậy.|Cây nến năm 2026|đóng lúc 7 giờ sáng nay,|giờ Việt Nam.|Theo anh em,|2027 xanh hay đỏ, và vì sao?|Viết xuống dưới nhé.|Video chỉ để cung cấp thông tin,|không phải lời khuyên đầu tư.|Đây là Nhịp Đập Crypto.""".split('|')
+NGAT = f"""Bitcoin chưa bao giờ|đỏ hai năm liền.|Sáng nay,|câu đó hết đúng rồi.|Năm 2025,|bitcoin giảm|6 phẩy 3 phần trăm.|Năm 2026,|giảm khoảng {PT} phần trăm.|Mở năm gần 87 nghìn 6 trăm đô,|đóng năm còn khoảng|{K} nghìn đô.|Trước đây có ba năm đỏ:|2014, 2018 và 2022.|Cả ba lần, năm sau đều xanh.|Nên nhiều người tin là|đỏ một năm rồi sẽ xanh.|Lần này quy luật đó gãy.|Vậy 2027 thì sao?|Nói thật,|dữ liệu không trả lời được.|Mới có ba lần|thì chưa gọi là quy luật,|và một lần gãy cũng vậy.|Cây nến năm 2026|đóng lúc 7 giờ sáng nay,|giờ Việt Nam.|Theo anh em,|2027 xanh hay đỏ, và vì sao?|Viết xuống dưới nhé.|Video chỉ để|cung cấp thông tin,|không phải lời khuyên đầu tư.|Đây là Nhịp Đập Crypto.""".split('|')
 moi = [(w, t) for c in tl for w, t in c['chu']]; assert ' '.join(NGAT).split() == ' '.join(w for w, _ in moi).split(), 'phụ đề lệch lời'
 pd = []; q = 0
 for d in NGAT:
@@ -67,7 +67,7 @@ N.ghi_srt([p[:3] for p in pd], 'giao/phu-de.srt')
 open('giao/loi.txt', 'w', encoding='utf-8').write('\n'.join(loi) + '\n')
 json.dump({'T': T, 'canh': tl, 'pd': [[round(a, 3), round(b, 3), c, m] for a, b, c, m in pd], 'gia': GIA, 'mo': MO, 'pt': PT, 'mau': MAU},
           open('lam/tl.json', 'w', encoding='utf-8'), ensure_ascii=False)
-ty = lambda n: f'{round(n / 10) * 10:,.0f}'.replace(',', '.')
+ty = lambda n: f'{round(n / 100) * 100:,.0f}'.replace(',', '.')
 open('giao/dang.txt', 'w', encoding='utf-8').write(f'''Bitcoin 2 Năm Đỏ Liên Tiếp: Chuyện Chưa Từng Có
 
 Cây nến năm 2026 của bitcoin đóng lúc 7 giờ sáng 1/1/2027, giờ Việt Nam. Mở năm 87.648 đô, đóng năm khoảng {ty(GIA)} đô, giảm khoảng {PT}%. Năm 2025 cũng giảm 6,3%. Đây là lần đầu tiên bitcoin đỏ hai năm liền.

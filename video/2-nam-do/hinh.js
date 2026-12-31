@@ -40,13 +40,13 @@ async function mo(b) {
     fs.writeFileSync('lam/tieng-dong.json', JSON.stringify(await p.evaluate(() => Object.entries(SK).map(([k, v]) => [+k.split('|')[0], v]))));
     const tong = Math.ceil(TL.T * FPS), N = 4, co = Math.ceil(tong / N);
     await Promise.all([...Array(N).keys()].map(async w => {
-      const q = await mo(b);
+      const rieng = await chromium.launch(), q = await mo(rieng);   // mỗi luồng một trình duyệt, không phải chờ nhau chụp
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', `lam/phan${w}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
       for (let f = w * co; f < Math.min(tong, (w + 1) * co); f++) {
         await q.evaluate(t => ve(t), f / FPS);
         if (!ff.stdin.write(await q.screenshot({ type: 'jpeg', quality: 90 }))) await new Promise(r => ff.stdin.once('drain', r));
       }
-      ff.stdin.end(); await new Promise(r => ff.on('close', r));
+      ff.stdin.end(); await new Promise(r => ff.on('close', r)); await rieng.close();
     }));
     fs.writeFileSync('lam/phan.txt', [...Array(N).keys()].map(w => `file phan${w}.mp4`).join('\n'));
   }
